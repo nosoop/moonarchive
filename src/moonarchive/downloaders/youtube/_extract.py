@@ -6,7 +6,7 @@ import json
 import re
 from typing import Type
 
-INITIAL_ATTESTATION_PATTERN = re.compile("""window\.ytAtN\(\s*(?P<at_n>{[\s\S]*?})\s*\)""")
+INITIAL_ATTESTATION_PATTERN = re.compile(r"""window\.ytAtN\(\s*(?P<at_n>{[\s\S]*?})\s*\)""")
 
 
 class JSONObjectExtractor(html.parser.HTMLParser):
