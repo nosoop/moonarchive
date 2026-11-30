@@ -46,8 +46,6 @@ class FFMPEGRunner:
             command += (
                 "-seekable",
                 "0",
-                "-thread_queue_size",
-                "1024",
                 "-bsf",
                 "setts=dts='max(PREV_OUTDTS+1,DTS)'",  # prevent non-monotonic DTS errors
                 "-i",
