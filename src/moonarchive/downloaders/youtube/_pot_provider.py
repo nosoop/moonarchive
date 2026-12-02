@@ -71,7 +71,9 @@ async def get_potoken(
 
     for n in itertools.count(1):
         try:
-            async with httpx.AsyncClient(base_url=base_url) as client:
+            # timeout raised to be in line with yt-dlp's provider; otherwise the request will
+            # bail before the server's homepage challenge fallback kicks in
+            async with httpx.AsyncClient(base_url=base_url, timeout=20.0) as client:
                 r = await client.post("/get_pot", json=msgspec.structs.asdict(request))
                 r.raise_for_status()
                 return msgspec.convert(r.json(), type=POTokenProviderResponse)
